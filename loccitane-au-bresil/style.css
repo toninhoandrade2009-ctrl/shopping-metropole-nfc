@@ -1,0 +1,462 @@
+/* L'Occitane au Brésil — NFC & QR Landing Page (Base: MihArtes + Identidade da Marca) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg-gradient: linear-gradient(150deg, #F59E0B 0%, #C83E2B 52%, #2E6B4E 100%);
+  --card-bg: rgba(255, 251, 242, 0.94);
+  --card-border: rgba(200, 62, 43, 0.25);
+  --text-main: #2A1B12;
+  --text-muted: #6B5244;
+  --accent: #C83E2B;
+  --accent-soft: rgba(200, 62, 43, 0.1);
+  --btn-bg: #FFFFFF;
+  --btn-border: #E9D9C3;
+  --btn-hover-bg: #FFF3E0;
+  --avatar-bg: linear-gradient(135deg, #E59A1A, #C83E2B);
+  --avatar-fg: #FFFBF2;
+  --radius-card: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px 76px;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient Pattern Layer (inspired by MihArtes .background) */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 18% 12%, var(--accent-soft), transparent 70%),
+    radial-gradient(50% 45% at 85% 88%, var(--accent-soft), transparent 70%);
+}
+
+/* Main Glass/Surface Card (inspired by MihArtes .main-card) */
+.main-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  padding: 30px 24px 26px;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* Store Profile Header */
+.store-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #C83E2B;
+  border: 1px solid var(--card-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profilecard {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.title-card {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.profiledesc {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.store-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+/* 1st CTA: Google Review Hero Button (Extra Height + 5 Gold Stars) */
+.actions-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-google-review {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #161522 0%, #0A0A12 100%);
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  color: #FFFFFF;
+  text-decoration: none;
+  text-align: left;
+  box-shadow: 0 16px 34px -12px rgba(245, 158, 11, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-google-review:hover,
+.btn-google-review.ativo {
+  transform: translateY(-2px) scale(1.015);
+  border-color: #FBBF24;
+  box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.55);
+}
+
+.btn-google-review__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.google-pill {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-google-review__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #FBBF24;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+}
+
+.btn-google-review__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.btn-google-review__sub {
+  font-size: 0.78rem;
+  color: #D4D4D8;
+  line-height: 1.3;
+}
+
+.btn-google-review__arrow {
+  color: #FBBF24;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-google-review:hover .btn-google-review__arrow {
+  transform: translateX(3px);
+}
+
+/* 2nd CTA: Official Website / Primary Store Link */
+.btn-primary-site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  color: var(--text-main);
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-site:hover,
+.btn-primary-site.ativo {
+  transform: translateY(-2px);
+  background: var(--btn-hover-bg);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.35);
+}
+
+.btn-primary-site__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.btn-primary-site__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-primary-site__title {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-primary-site__sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* Social Media Grid (inspired by MihArtes .grid-section & .grid-item) */
+.section-label {
+  width: 100%;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 4px 0 -8px;
+}
+
+.grid-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 62px;
+  padding: 11px 14px;
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-border);
+  border-radius: 18px;
+  color: var(--text-main);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid-item:hover,
+.grid-item.ativo {
+  transform: scale(1.02);
+  border-color: var(--accent);
+  background: var(--btn-hover-bg);
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.38);
+}
+
+.grid-item__icon {
+  color: var(--accent);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.grid-item__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-name {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.grid-handle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Contact & Store Details Panel */
+.info-panel {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.info-row--link:hover .info-row__val {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.info-row__icon {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.info-row__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.info-row__val {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* Accessible Focus */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Footer (inspired by MihArtes fixed footer) */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(15, 15, 22, 0.85);
+  backdrop-filter: blur(8px);
+  color: #E4E4E7;
+  font-size: 0.75rem;
+  text-align: center;
+  z-index: 5;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer strong {
+  color: #FFFFFF;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px 12px 70px;
+  }
+
+  .main-card {
+    padding: 24px 16px 20px;
+  }
+
+  .grid-section {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primary-site__sub {
+    max-width: 215px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
