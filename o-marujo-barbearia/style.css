@@ -4,9 +4,9 @@
 :root {
   --font-display: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --bg-gradient: radial-gradient(circle at 20% 15%, #1E2D5A 0%, #0E1733 55%, #070B1A 100%);
-  --card-bg: rgba(15, 24, 52, 0.90);
-  --card-border: rgba(197, 155, 67, 0.42);
+  --bg-gradient: linear-gradient(160deg, #17254D 0%, #0D1630 58%, #080D1D 100%);
+  --card-bg: #0F1834;
+  --card-border: rgba(197, 155, 67, 0.36);
   --text-main: #FAFCE8;
   --text-muted: #B8C4DF;
   --accent: #D4AF37;
@@ -44,18 +44,12 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient Pattern Layer (inspired by MihArtes .background) */
+/* Ambient Pattern Layer (lightweight, no heavy blurs) */
 .background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 18% 12%, var(--accent-soft), transparent 70%),
-    radial-gradient(50% 45% at 85% 88%, var(--accent-soft), transparent 70%);
+  display: none;
 }
 
-/* Main Glass/Surface Card (inspired by MihArtes .main-card) */
+/* Main Surface Card */
 .main-card {
   position: relative;
   z-index: 1;
@@ -63,11 +57,9 @@ body {
   max-width: 560px;
   padding: 30px 24px 26px;
   background: var(--card-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 2px solid var(--card-border);
+  border: 1.5px solid var(--card-border);
   border-radius: var(--radius-card);
-  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -109,8 +101,8 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.38);
-  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.22);
 }
 
 .brand-logo {
@@ -169,15 +161,15 @@ body {
   color: #FFFFFF;
   text-decoration: none;
   text-align: left;
-  box-shadow: 0 16px 34px -12px rgba(245, 158, 11, 0.42);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-google-review:hover,
 .btn-google-review.ativo {
-  transform: translateY(-2px) scale(1.015);
+  transform: translateY(-1px);
   border-color: #FBBF24;
-  box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.55);
+  box-shadow: 0 8px 18px -4px rgba(251, 191, 36, 0.28);
 }
 
 .btn-google-review__left {
@@ -196,7 +188,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 .btn-google-review__copy {
@@ -210,7 +202,6 @@ body {
   align-items: center;
   gap: 3px;
   color: #FBBF24;
-  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
 }
 
 .btn-google-review__title {
@@ -257,9 +248,9 @@ body {
 
 .btn-primary-site:hover,
 .btn-primary-site.ativo {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: var(--btn-hover-bg);
-  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .btn-primary-site__left {
@@ -336,10 +327,10 @@ body {
 
 .grid-item:hover,
 .grid-item.ativo {
-  transform: scale(1.02);
+  transform: translateY(-1px);
   border-color: var(--accent);
   background: var(--btn-hover-bg);
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
 }
 
 .grid-item__icon {
@@ -430,8 +421,7 @@ footer {
   left: 0;
   width: 100%;
   padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 12, 26, 0.94);
   color: #E4E4E7;
   font-size: 0.75rem;
   text-align: center;
